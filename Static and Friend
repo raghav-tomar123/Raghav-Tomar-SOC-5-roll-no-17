@@ -1,0 +1,64 @@
+#include <iostream>
+using namespace std;
+
+class Second;
+
+class First {
+    int value;
+    static int count;
+
+public:
+    First(int v) {
+        value = v;
+        count++;
+    }
+
+    static void showCount() {
+        cout << "Objects: " << count << endl;
+    }
+
+    friend void compare(First, Second);
+    friend class Inspector;
+};
+
+class Second {
+    int value;
+
+public:
+    Second(int v) {
+        value = v;
+    }
+
+    friend void compare(First, Second);
+};
+
+int First::count = 0;
+
+void compare(First a, Second b) {
+    if (a.value > b.value)
+        cout << "First is greater";
+    else if (a.value < b.value)
+        cout << "Second is greater";
+    else
+        cout << "Both are equal";
+}
+
+class Inspector {
+public:
+    void show(First a) {
+        cout << "\nPrivate value: " << a.value;
+    }
+};
+
+int main() {
+    First a(50), c(30);
+    Second b(40);
+
+    First::showCount();
+    compare(a, b);
+
+    Inspector obj;
+    obj.show(c);
+
+    return 0;
+}
