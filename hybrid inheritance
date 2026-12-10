@@ -1,0 +1,52 @@
+#include <iostream>
+using namespace std;
+
+class Person {
+public:
+    int id;
+
+    Person() {
+        id = 101;
+    }
+};
+
+class Student : virtual public Person {
+};
+
+class Employee : virtual public Person {
+};
+
+class TeachingAssistant : public Student, public Employee {
+public:
+    void display() {
+        cout << "ID: " << id << endl;
+    }
+};
+
+class A {
+public:
+    void show() {
+        cout << "Class A" << endl;
+    }
+};
+
+class B {
+public:
+    void show() {
+        cout << "Class B" << endl;
+    }
+};
+
+class C : public A, public B {
+};
+
+int main() {
+    TeachingAssistant t;
+    t.display();
+
+    C obj;
+    obj.A::show();
+    obj.B::show();
+
+    return 0;
+}
