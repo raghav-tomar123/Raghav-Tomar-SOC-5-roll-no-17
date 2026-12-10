@@ -1,0 +1,52 @@
+#include <iostream>
+using namespace std;
+
+class Book {
+    int id;
+    char title[50];
+
+public:
+    Book(int i, const char t[]) {
+        id = i;
+
+        int j = 0;
+        while (t[j] != '\0' && j < 49) {
+            title[j] = t[j];
+            j++;
+        }
+        title[j] = '\0';
+    }
+
+    Book(const Book &b) {
+        id = b.id;
+
+        int j = 0;
+        while (b.title[j] != '\0' && j < 49) {
+            title[j] = b.title[j];
+            j++;
+        }
+        title[j] = '\0';
+    }
+
+    void display() {
+        cout << "\nBook ID: " << id;
+        cout << "\nBook Title: " << title << endl;
+    }
+
+    ~Book() {
+        cout << "\nDestructor Called";
+    }
+};
+
+int main() {
+    Book b1(101, "CPlusPlus");
+    Book b2(b1);
+
+    cout << "Original Book:";
+    b1.display();
+
+    cout << "\nCopied Book:";
+    b2.display();
+
+    return 0;
+}
